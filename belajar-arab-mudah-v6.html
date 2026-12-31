@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Arab Mudah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0f5132;
+      --emerald-dark: #093621;
+      --emerald-soft: #e9f5ee;
+      --cream: #faf6ee;
+      --gold: #c69c3c;
+      --ink: #1b2420;
+      --muted: #5b6861;
+      --card: #ffffff;
+      --border: #dfe7e1;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ar {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    header {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      color: #fff;
+      padding: 20px 24px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.45rem; }
+    nav {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav.hidden { display: none; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+    .home-btn {
+      margin-left: auto;
+      border: 1px solid var(--gold);
+      background: #fff9eb;
+      color: var(--emerald-dark);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 0 16px 96px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 81, 50, 0.05);
+    }
+    .menu-only {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .menu-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      border-radius: 14px;
+      padding: 24px 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 81, 50, 0.05);
+    }
+    .menu-btn:hover { transform: translateY(-2px); }
+    .sub-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sub-btn {
+      border: 1px solid var(--border);
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+    .lesson-page { display: none; }
+    .lesson-page.active { display: block; }
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    h2 { margin: 0 0 10px; color: var(--emerald-dark); font-size: 1.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .flashcard {
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      background: #fff;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .flashcard .ar-word { font-size: 2.8rem; color: var(--emerald-dark); margin-bottom: 8px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    button.action {
+      background: var(--emerald);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 600; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; }
+    .feedback-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-weight: 700;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Belajar Arab Mudah</h1>
+      <div class="ar" style="font-size:1.5rem;">تَعَلَّمِ الْعَرَبِيَّةَ بِسُهُولَةٍ</div>
+    </div>
+  </header>
+
+  <nav id="mainNav" class="hidden">
+    <button class="tab-btn" data-tab="nahwu">Nahwu &amp; Sharaf</button>
+    <button class="tab-btn" data-tab="flashcard">Flashcard</button>
+    <button class="tab-btn" data-tab="kuis">Kuis</button>
+    <button class="home-btn" id="backHome">Menu Utama</button>
+  </nav>
+
+  <main>
+    <section id="tab-home" class="panel active">
+      <div class="menu-only">
+        <button class="menu-btn" data-open="nahwu">Nahwu &amp; Sharaf</button>
+        <button class="menu-btn" data-open="flashcard">Flashcard</button>
+        <button class="menu-btn" data-open="kuis">Kuis</button>
+      </div>
+    </section>
+
+    <section id="tab-nahwu" class="panel">
+      <div class="card">
+        <div class="sub-nav">
+          <button class="sub-btn active" data-lesson="0">1. Isim</button>
+          <button class="sub-btn" data-lesson="1">2. Fi'il</button>
+          <button class="sub-btn" data-lesson="2">3. Huruf</button>
+        </div>
+
+        <div id="lesson-0" class="lesson-page active">
+          <h2>Isim — Kata Benda (الِاسْمُ)</h2>
+          <p>Isim adalah <strong>kata benda</strong> (nama orang, benda, tempat, sifat, dll.).</p>
+          <ul>
+            <li><strong>Tanwin</strong> di akhir kata (كِتَابٌ، كِتَابًا، كِتَابٍ)</li>
+            <li><strong>Diawali Alif-Lam</strong> (الْكِتَابُ)</li>
+            <li><strong>Kemasukan Huruf Jar</strong> (فِي الْبَيْتِ)</li>
+            <li><strong>Idhafah</strong> (كِتَابُ الطَّالِبِ)</li>
+            <li><strong>Nida'</strong> (يَا أَحْمَدُ)</li>
+          </ul>
+          <div class="pager">
+            <span></span>
+            <button class="action next-lesson" data-target="1">Next: Fi'il →</button>
+          </div>
+        </div>
+
+        <div id="lesson-1" class="lesson-page">
+          <h2>Fi'il — Kata Kerja (الْفِعْلُ)</h2>
+          <p>Fi'il adalah <strong>kata kerja, yaitu kata yang menunjukkan suatu makna perbuatan atau peristiwa yang terikat dengan waktu tertentu</strong>.</p>
+          <ul>
+            <li><strong>Madhi</strong>: lampau (كَتَبَ)</li>
+            <li><strong>Mudhari'</strong>: sekarang/akan datang (يَكْتُبُ)</li>
+            <li><strong>Amr</strong>: perintah (اُكْتُبْ)</li>
+          </ul>
+          <div class="pager">
+            <button class="secondary next-lesson" data-target="0">← Back: Isim</button>
+            <button class="action next-lesson" data-target="2">Next: Huruf →</button>
+          </div>
+        </div>
+
+        <div id="lesson-2" class="lesson-page">
+          <h2>Huruf — Kata Hubung (الْحَرْفُ)</h2>
+          <p>Huruf adalah <strong>kata hubung</strong> / partikel penghubung antar kata atau kalimat.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Kelompok Huruf</th>
+                <th>Contoh</th>
+                <th>Fungsi Singkat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Huruf Athaf</strong></td>
+                <td class="ar">وَ، فَ، ثُمَّ، أَوْ، بَلْ، لٰكِنْ</td>
+                <td>Menghubungkan kata/kalimat (kata hubung)</td>
+              </tr>
+              <tr>
+                <td><strong>Huruf Jar</strong></td>
+                <td class="ar">مِنْ، إِلَى، عَنْ، عَلَى، فِي، بِ، لِ</td>
+                <td>Tempat, asal, arah, alat, kepemilikan</td>
+              </tr>
+              <tr>
+                <td><strong>Huruf Nashab</strong></td>
+                <td class="ar">أَنْ، لَنْ، إِذَنْ، كَيْ</td>
+                <td>Menashabkan Fi'il Mudhari'</td>
+              </tr>
+              <tr>
+                <td><strong>Huruf Jazm</strong></td>
+                <td class="ar">لَمْ، لَمَّا، لَا النَّاهِيَةُ، لَامُ الْأَمْرِ</td>
+                <td>Menjazmkan Fi'il Mudhari'</td>
+              </tr>
+              <tr>
+                <td><strong>Huruf Nida'</strong></td>
+                <td class="ar">يَا، أَيَا، هَيَا</td>
+                <td>Kata seru untuk memanggil</td>
+              </tr>
+              <tr>
+                <td><strong>Istifham / Nafi</strong></td>
+                <td class="ar">هَلْ، مَا، لَا</td>
+                <td>Pertanyaan atau penafian</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <button class="secondary next-lesson" data-target="1">← Back: Fi'il</button>
+            <button class="action" id="goFlashcard">Next: Flashcard →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-flashcard" class="panel">
+      <div class="card">
+        <h2>Flashcard (<span id="fcCounter">1 / 12</span>)</h2>
+        <div class="flashcard" id="fcCard">
+          <div class="ar ar-word" id="fcAr">كِتَابٌ</div>
+          <div id="fcId" style="font-size:1.2rem;font-weight:700;">Buku — Kata Benda (Isim)</div>
+          <div id="fcHint" style="color:var(--muted);margin-top:6px;font-size:0.9rem;">Klik kartu untuk membalik catatan</div>
+        </div>
+        <div class="controls">
+          <button class="secondary" id="fcPrev">Back</button>
+          <button class="action" id="fcSpeak">Dengarkan</button>
+          <button class="secondary" id="fcNext">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-kuis" class="panel">
+      <div class="card">
+        <h2>Kuis</h2>
+        <div id="quizBox"></div>
+        <div id="feedbackBanner" class="feedback-banner"></div>
+        <div style="margin-top:14px;">
+          <strong>Skor tersimpan:</strong> <span id="quizScore">0</span>
+          <button class="secondary" id="quizReset" style="margin-left:10px;">Reset Kuis</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const mainNav = document.getElementById('mainNav');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+
+    function openSection(name) {
+      panels.forEach(p => p.classList.remove('active'));
+      tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'home') {
+        mainNav.classList.add('hidden');
+        document.getElementById('tab-home').classList.add('active');
+      } else {
+        mainNav.classList.remove('hidden');
+        document.getElementById('tab-' + name).classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabs.forEach(btn => btn.addEventListener('click', () => openSection(btn.dataset.tab)));
+    document.querySelectorAll('.menu-btn').forEach(btn => btn.addEventListener('click', () => openSection(btn.dataset.open)));
+    document.getElementById('backHome').addEventListener('click', () => openSection('home'));
+    document.getElementById('goFlashcard').addEventListener('click', () => openSection('flashcard'));
+
+    const subBtns = document.querySelectorAll('.sub-btn');
+    const lessonPages = document.querySelectorAll('.lesson-page');
+    function openLesson(index) {
+      const idxNum = Number(index);
+      lessonPages.forEach((p, i) => p.classList.toggle('active', i === idxNum));
+      subBtns.forEach((b, i) => b.classList.toggle('active', i === idxNum));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    subBtns.forEach(btn => btn.addEventListener('click', () => openLesson(btn.dataset.lesson)));
+    document.querySelectorAll('.next-lesson').forEach(btn => btn.addEventListener('click', () => openLesson(btn.dataset.target)));
+
+    const cards = [
+      { ar: 'كِتَابٌ', id: 'Buku — Kata Benda (Isim)', note: 'Bertanwin di akhir, ciri Isim.' },
+      { ar: 'قَلَمٌ', id: 'Pena — Kata Benda (Isim)', note: 'Kata benda tidak terikat waktu.' },
+      { ar: 'بَيْتٌ', id: 'Rumah — Kata Benda (Isim)', note: 'Bisa kemasukan Huruf Jar: فِي الْبَيْتِ.' },
+      { ar: 'مَدْرَسَةٌ', id: 'Sekolah — Kata Benda (Isim)', note: 'Isim Muannats ber-ta marbuthah.' },
+      { ar: 'كَتَبَ', id: "Telah menulis — Kata Kerja (Fi'il Madhi)", note: 'Menunjukkan waktu lampau.' },
+      { ar: 'يَكْتُبُ', id: "Sedang/akan menulis — Kata Kerja (Fi'il Mudhari')", note: 'Diawali huruf mudharaah (ي).' },
+      { ar: 'اُكْتُبْ', id: "Tulislah — Kata Kerja (Fi'il Amr)", note: 'Kata kerja perintah.' },
+      { ar: 'قَرَأَ', id: "Telah membaca — Kata Kerja (Fi'il Madhi)", note: 'Kata kerja lampau.' },
+      { ar: 'وَ', id: 'Dan — Kata Hubung (Huruf Athaf)', note: 'Menghubungkan kata atau kalimat.' },
+      { ar: 'بَلْ', id: 'Bahkan / Melainkan — Kata Hubung (Huruf Athaf)', note: 'Meralat atau menaikkan penekanan.' },
+      { ar: 'مِنْ', id: 'Dari — Kata Hubung/Partikel (Huruf Jar)', note: 'Menunjukkan asal/tempat.' },
+      { ar: 'إِلَى', id: 'Ke / Kepada — Kata Hubung/Partikel (Huruf Jar)', note: 'Menunjukkan arah/tujuan.' }
+    ];
+    let fcIdx = 0, showNote = false;
+    const renderCard = () => {
+      const c = cards[fcIdx];
+      document.getElementById('fcCounter').textContent = `${fcIdx + 1} / ${cards.length}`;
+      document.getElementById('fcAr').textContent = c.ar;
+      document.getElementById('fcId').textContent = showNote ? c.note : c.id;
+      document.getElementById('fcHint').textContent = showNote ? 'Klik lagi untuk kembali ke arti' : 'Klik kartu untuk melihat catatan';
+    };
+    function speakText(text, lang = 'ar-SA') {
+      if (!('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+    document.getElementById('fcCard').addEventListener('click', () => { showNote = !showNote; renderCard(); });
+    document.getElementById('fcPrev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + cards.length) % cards.length; showNote = false; renderCard(); });
+    document.getElementById('fcNext').addEventListener('click', () => { fcIdx = (fcIdx + 1) % cards.length; showNote = false; renderCard(); });
+    document.getElementById('fcSpeak').addEventListener('click', () => speakText(cards[fcIdx].ar, 'ar-SA'));
+
+    const questions = [
+      { q: 'Isim artinya...', opts: ['Kata benda', 'Kata kerja', 'Kata hubung'], ans: 0 },
+      { q: "Fi'il artinya...", opts: ['Kata benda', 'Kata kerja', 'Kata hubung'], ans: 1 },
+      { q: 'Huruf artinya...', opts: ['Kata benda', 'Kata kerja', 'Kata hubung'], ans: 2 },
+      { q: 'Kata كَتَبَ termasuk golongan...', opts: ['Kata benda (Isim)', "Kata kerja (Fi'il Madhi)", 'Kata hubung (Huruf)'], ans: 1 }
+    ];
+    let score = 0;
+    try { score = Number(localStorage.getItem('belajar_arab_score') || '0') || 0; } catch (e) {}
+    document.getElementById('quizScore').textContent = score;
+    const quizBox = document.getElementById('quizBox');
+    const banner = document.getElementById('feedbackBanner');
+
+    questions.forEach((item, qi) => {
+      const wrap = document.createElement('div');
+      wrap.style.marginBottom = '14px';
+      wrap.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">${qi + 1}. ${item.q}</div>`;
+      item.opts.forEach((opt, oi) => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          wrap.querySelectorAll('.quiz-opt').forEach(el => el.disabled = true);
+          if (oi === item.ans) {
+            b.classList.add('correct');
+            score += 1;
+            document.getElementById('quizScore').textContent = score;
+            try { localStorage.setItem('belajar_arab_score', String(score)); } catch (e) {}
+            banner.textContent = 'Mumtaz! Jawaban benar.';
+            banner.classList.add('show');
+            speakText('مُمْتَاز', 'ar-SA');
+          } else {
+            b.classList.add('wrong');
+            wrap.querySelectorAll('.quiz-opt')[item.ans].classList.add('correct');
+            banner.textContent = "Khata'! Coba perhatikan jawaban yang benar.";
+            banner.classList.add('show');
+            speakText('خَطَأ', 'ar-SA');
+          }
+        });
+        wrap.appendChild(b);
+      });
+      quizBox.appendChild(wrap);
+    });
+
+    document.getElementById('quizReset').addEventListener('click', () => {
+      score = 0;
+      document.getElementById('quizScore').textContent = '0';
+      banner.textContent = '';
+      banner.classList.remove('show');
+      try { localStorage.removeItem('belajar_arab_score'); } catch (e) {}
+      quizBox.querySelectorAll('.quiz-opt').forEach(el => { el.disabled = false; el.classList.remove('correct', 'wrong'); });
+    });
+  </script>
+</body>
+</html>
